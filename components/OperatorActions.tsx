@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { Incident } from "@/types/incident";
+import type { Incident, IncidentStatus } from "@/types/incident";
 import { useIncidentActions } from "@/hooks/useIncidentActions";
 
-type ActionKey = "reviewed" | "dismissed" | "escalated";
+type ActionKey = Exclude<IncidentStatus, "new">;
 
 const BUTTONS: {
   key: ActionKey;
@@ -18,29 +18,33 @@ const BUTTONS: {
       "bg-green-500/15 text-green-300 ring-1 ring-inset ring-green-500/30 hover:bg-green-500/25",
   },
   {
-    key: "dismissed",
-    label: "Dismiss",
+    key: "false_alarm",
+    label: "False Alarm",
     className:
       "bg-gray-500/15 text-gray-300 ring-1 ring-inset ring-gray-500/30 hover:bg-gray-500/25",
   },
   {
-    key: "escalated",
-    label: "Escalate",
+    key: "resolved",
+    label: "Resolve",
     className:
-      "bg-orange-500/15 text-orange-300 ring-1 ring-inset ring-orange-500/30 hover:bg-orange-500/25",
+      "bg-sky-500/15 text-sky-300 ring-1 ring-inset ring-sky-500/30 hover:bg-sky-500/25",
   },
 ];
 
 export default function OperatorActions({ incident }: { incident: Incident }) {
-  const { markReviewed, dismiss, escalate } = useIncidentActions();
+  const { markReviewed, markFalseAlarm, resolve } = useIncidentActions();
   const [pending, setPending] = useState<ActionKey | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const run = async (key: ActionKey) => {
     setPending(key);
+    setError(null);
     try {
       if (key === "reviewed") await markReviewed(incident.id);
-      else if (key === "dismissed") await dismiss(incident.id);
-      else await escalate(incident.id);
+      else if (key === "false_alarm") await markFalseAlarm(incident.id);
+      else await resolve(incident.id);
+    } catch {
+      setError("Failed to save — check the API connection and try again.");
     } finally {
       setPending(null);
     }
@@ -71,6 +75,11 @@ export default function OperatorActions({ incident }: { incident: Incident }) {
           );
         })}
       </div>
+      {error && (
+        <p className="text-xs text-red-400" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

@@ -30,8 +30,10 @@ export const useIncidentStore = create<IncidentState>((set, get) => ({
           ? {
               ...incident,
               status,
-              reviewed_by: meta?.reviewed_by ?? incident.reviewed_by,
-              reviewed_at: meta?.reviewed_at ?? incident.reviewed_at,
+              // When meta is passed, apply it verbatim (including undefined)
+              // so failed PATCHes can roll back to the pre-action state.
+              reviewed_by: meta ? meta.reviewed_by : incident.reviewed_by,
+              reviewed_at: meta ? meta.reviewed_at : incident.reviewed_at,
             }
           : incident
       ),

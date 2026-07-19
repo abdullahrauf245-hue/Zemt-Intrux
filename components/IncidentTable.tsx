@@ -13,10 +13,15 @@ import {
 /** Desktop table representation of the incident list. */
 export default function IncidentTable({
   incidents,
+  onSelect,
 }: {
   incidents: Incident[];
+  /** When provided, row clicks call this (e.g. open the detail modal) instead of navigating. */
+  onSelect?: (id: string) => void;
 }) {
   const router = useRouter();
+  const open = (id: string) =>
+    onSelect ? onSelect(id) : router.push(`/incidents/${id}`);
 
   return (
     <div className="overflow-hidden rounded-xl border border-white/10">
@@ -35,7 +40,7 @@ export default function IncidentTable({
           {incidents.map((incident) => (
             <tr
               key={incident.id}
-              onClick={() => router.push(`/incidents/${incident.id}`)}
+              onClick={() => open(incident.id)}
               className="cursor-pointer transition hover:bg-white/[0.04]"
             >
               <td className="px-4 py-3">

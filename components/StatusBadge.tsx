@@ -10,14 +10,14 @@ const STYLES: Record<IncidentStatus, { label: string; className: string }> = {
     className:
       "bg-green-500/15 text-green-400 ring-1 ring-inset ring-green-500/30",
   },
-  dismissed: {
-    label: "Dismissed",
+  false_alarm: {
+    label: "False Alarm",
     className: "bg-gray-500/15 text-gray-400 ring-1 ring-inset ring-gray-500/30",
   },
-  escalated: {
-    label: "Escalated",
+  resolved: {
+    label: "Resolved",
     className:
-      "bg-orange-500/15 text-orange-400 ring-1 ring-inset ring-orange-500/30",
+      "bg-sky-500/15 text-sky-400 ring-1 ring-inset ring-sky-500/30",
   },
 };
 
