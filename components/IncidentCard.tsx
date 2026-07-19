@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import type { Incident } from "@/types/incident";
 import StatusBadge from "./StatusBadge";
 import {
@@ -16,14 +15,15 @@ export default function IncidentCard({
   onSelect,
 }: {
   incident: Incident;
-  /** When provided, clicks call this (e.g. open the detail modal) instead of navigating. */
-  onSelect?: (id: string) => void;
+  /** Called with the incident id when the card is clicked (opens the detail modal). */
+  onSelect: (id: string) => void;
 }) {
-  const className =
-    "group block w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] text-left transition hover:border-white/20 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/60";
-
-  const inner = (
-    <>
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(incident.id)}
+      className="group block w-full overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] text-left transition hover:border-white/20 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/60"
+    >
       <div className="relative aspect-video w-full overflow-hidden bg-black/40">
         <Image
           src={incident.thumbnail_url}
@@ -64,24 +64,6 @@ export default function IncidentCard({
           {formatTimestamp(incident.timestamp)}
         </p>
       </div>
-    </>
-  );
-
-  if (onSelect) {
-    return (
-      <button
-        type="button"
-        onClick={() => onSelect(incident.id)}
-        className={className}
-      >
-        {inner}
-      </button>
-    );
-  }
-
-  return (
-    <Link href={`/incidents/${incident.id}`} className={className}>
-      {inner}
-    </Link>
+    </button>
   );
 }

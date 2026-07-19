@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import type { Incident } from "@/types/incident";
 import StatusBadge from "./StatusBadge";
 import {
@@ -16,13 +15,9 @@ export default function IncidentTable({
   onSelect,
 }: {
   incidents: Incident[];
-  /** When provided, row clicks call this (e.g. open the detail modal) instead of navigating. */
-  onSelect?: (id: string) => void;
+  /** Called with the incident id when a row is clicked (opens the detail modal). */
+  onSelect: (id: string) => void;
 }) {
-  const router = useRouter();
-  const open = (id: string) =>
-    onSelect ? onSelect(id) : router.push(`/incidents/${id}`);
-
   return (
     <div className="overflow-hidden rounded-xl border border-white/10">
       <table className="w-full border-collapse text-left text-sm">
@@ -40,7 +35,7 @@ export default function IncidentTable({
           {incidents.map((incident) => (
             <tr
               key={incident.id}
-              onClick={() => open(incident.id)}
+              onClick={() => onSelect(incident.id)}
               className="cursor-pointer transition hover:bg-white/[0.04]"
             >
               <td className="px-4 py-3">

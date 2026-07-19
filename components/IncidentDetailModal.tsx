@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { useIncidentStore } from "@/store/incidentStore";
 import StatusBadge from "./StatusBadge";
 import OperatorActions from "./OperatorActions";
@@ -147,13 +146,6 @@ export default function IncidentDetailModal({
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
               <OperatorActions incident={incident} />
             </div>
-
-            <Link
-              href={`/incidents/${incident.id}`}
-              className="block text-center text-sm text-gray-400 transition hover:text-white"
-            >
-              Open full page →
-            </Link>
           </div>
         </div>
       </div>
