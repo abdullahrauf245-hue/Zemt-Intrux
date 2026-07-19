@@ -1,0 +1,203 @@
+import type { Incident } from "@/types/incident";
+
+/**
+ * Mock incident data used until the real Supabase backend / schema is ready.
+ *
+ * Timestamps are hardcoded ISO strings (not computed from Date.now()) so that
+ * server and client renders stay identical and React hydration never mismatches.
+ * Data is "today" relative to 2026-07-10 and spreads across the prior 2 weeks.
+ *
+ * Sample video clips are Google's public open-source test videos; thumbnails
+ * come from picsum.photos (seeded so they stay stable per incident).
+ */
+
+const CLIP = {
+  bunny:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+  elephant:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+  blazes:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+  escapes:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+} as const;
+
+const thumb = (seed: string) =>
+  `https://picsum.photos/seed/${seed}/480/270`;
+
+export const mockIncidents: Incident[] = [
+  {
+    id: "inc_0001",
+    camera_id: "cam_front_door",
+    camera_name: "Front Door",
+    zone_name: "Main Entrance",
+    timestamp: "2026-07-10T02:14:07Z",
+    status: "new",
+    evidence_clip_url: CLIP.bunny,
+    thumbnail_url: thumb("intrux-0001"),
+    confidence_score: 0.94,
+  },
+  {
+    id: "inc_0002",
+    camera_id: "cam_backyard",
+    camera_name: "Backyard",
+    zone_name: "Rear Perimeter",
+    timestamp: "2026-07-09T23:41:52Z",
+    status: "new",
+    evidence_clip_url: CLIP.blazes,
+    thumbnail_url: thumb("intrux-0002"),
+    confidence_score: 0.87,
+  },
+  {
+    id: "inc_0003",
+    camera_id: "cam_driveway",
+    camera_name: "Driveway",
+    zone_name: "Front Perimeter",
+    timestamp: "2026-07-09T18:03:11Z",
+    status: "reviewed",
+    evidence_clip_url: CLIP.escapes,
+    thumbnail_url: thumb("intrux-0003"),
+    confidence_score: 0.72,
+    reviewed_by: "operator.jade",
+    reviewed_at: "2026-07-09T18:20:44Z",
+  },
+  {
+    id: "inc_0004",
+    camera_id: "cam_garage",
+    camera_name: "Garage",
+    zone_name: "Side Access",
+    timestamp: "2026-07-08T04:57:39Z",
+    status: "escalated",
+    evidence_clip_url: CLIP.elephant,
+    thumbnail_url: thumb("intrux-0004"),
+    confidence_score: 0.98,
+    reviewed_by: "operator.marcus",
+    reviewed_at: "2026-07-08T05:02:10Z",
+  },
+  {
+    id: "inc_0005",
+    camera_id: "cam_front_door",
+    camera_name: "Front Door",
+    zone_name: "Main Entrance",
+    timestamp: "2026-07-08T13:22:05Z",
+    status: "dismissed",
+    evidence_clip_url: CLIP.bunny,
+    thumbnail_url: thumb("intrux-0005"),
+    confidence_score: 0.41,
+    reviewed_by: "operator.jade",
+    reviewed_at: "2026-07-08T13:31:19Z",
+  },
+  {
+    id: "inc_0006",
+    camera_id: "cam_side_gate",
+    camera_name: "Side Gate",
+    zone_name: "Side Access",
+    timestamp: "2026-07-07T01:09:48Z",
+    status: "new",
+    evidence_clip_url: CLIP.blazes,
+    thumbnail_url: thumb("intrux-0006"),
+    confidence_score: 0.81,
+  },
+  {
+    id: "inc_0007",
+    camera_id: "cam_backyard",
+    camera_name: "Backyard",
+    zone_name: "Rear Perimeter",
+    timestamp: "2026-07-06T22:48:30Z",
+    status: "reviewed",
+    evidence_clip_url: CLIP.escapes,
+    thumbnail_url: thumb("intrux-0007"),
+    confidence_score: 0.66,
+    reviewed_by: "operator.marcus",
+    reviewed_at: "2026-07-06T23:05:02Z",
+  },
+  {
+    id: "inc_0008",
+    camera_id: "cam_driveway",
+    camera_name: "Driveway",
+    zone_name: "Front Perimeter",
+    timestamp: "2026-07-05T15:36:17Z",
+    status: "dismissed",
+    evidence_clip_url: CLIP.elephant,
+    thumbnail_url: thumb("intrux-0008"),
+    confidence_score: 0.38,
+    reviewed_by: "operator.jade",
+    reviewed_at: "2026-07-05T15:44:51Z",
+  },
+  {
+    id: "inc_0009",
+    camera_id: "cam_garage",
+    camera_name: "Garage",
+    zone_name: "Side Access",
+    timestamp: "2026-07-04T03:11:59Z",
+    status: "escalated",
+    evidence_clip_url: CLIP.bunny,
+    thumbnail_url: thumb("intrux-0009"),
+    confidence_score: 0.91,
+    reviewed_by: "operator.marcus",
+    reviewed_at: "2026-07-04T03:15:40Z",
+  },
+  {
+    id: "inc_0010",
+    camera_id: "cam_front_door",
+    camera_name: "Front Door",
+    zone_name: "Main Entrance",
+    timestamp: "2026-07-03T20:29:44Z",
+    status: "reviewed",
+    evidence_clip_url: CLIP.blazes,
+    thumbnail_url: thumb("intrux-0010"),
+    confidence_score: 0.77,
+    reviewed_by: "operator.jade",
+    reviewed_at: "2026-07-03T20:41:12Z",
+  },
+  {
+    id: "inc_0011",
+    camera_id: "cam_side_gate",
+    camera_name: "Side Gate",
+    zone_name: "Side Access",
+    timestamp: "2026-07-02T05:52:23Z",
+    status: "new",
+    evidence_clip_url: CLIP.escapes,
+    thumbnail_url: thumb("intrux-0011"),
+    confidence_score: 0.85,
+  },
+  {
+    id: "inc_0012",
+    camera_id: "cam_backyard",
+    camera_name: "Backyard",
+    zone_name: "Rear Perimeter",
+    timestamp: "2026-07-01T11:47:08Z",
+    status: "dismissed",
+    evidence_clip_url: CLIP.elephant,
+    thumbnail_url: thumb("intrux-0012"),
+    confidence_score: 0.44,
+    reviewed_by: "operator.marcus",
+    reviewed_at: "2026-07-01T11:55:33Z",
+  },
+  {
+    id: "inc_0013",
+    camera_id: "cam_driveway",
+    camera_name: "Driveway",
+    zone_name: "Front Perimeter",
+    timestamp: "2026-06-29T02:38:56Z",
+    status: "escalated",
+    evidence_clip_url: CLIP.bunny,
+    thumbnail_url: thumb("intrux-0013"),
+    confidence_score: 0.96,
+    reviewed_by: "operator.jade",
+    reviewed_at: "2026-06-29T02:44:19Z",
+  },
+  {
+    id: "inc_0014",
+    camera_id: "cam_garage",
+    camera_name: "Garage",
+    zone_name: "Side Access",
+    timestamp: "2026-06-27T19:15:41Z",
+    status: "reviewed",
+    evidence_clip_url: CLIP.blazes,
+    thumbnail_url: thumb("intrux-0014"),
+    confidence_score: 0.69,
+    reviewed_by: "operator.marcus",
+    reviewed_at: "2026-06-27T19:29:07Z",
+  },
+];
